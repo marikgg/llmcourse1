@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: llmcourse1
+  datasource:
+    username: postgres
+    password: postgres
+    url: jdbc:postgresql://localhost:5433/ragdb
+  jpa:
+    show-sql: false
+  ai:
+    ollama:
+      base-url: http://localhost:11431
+      chat:
+        model: gemma3:4b-it-q4_K_M
+#        options:
+#          top-p: 0
+#          top-k: 0
+#          temperature: 0
+chat:
+  max-message-size: 3
+
+
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor: DEBUG

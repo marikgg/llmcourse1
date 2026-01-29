@@ -1,0 +1,95 @@
+DEPLOYMENT AND CODE REVIEW TECHNOVA
+
+CODE REVIEW REQUIREMENTS
+
+Mandatory:
+- 2 approvals from other developers
+- 1 approval must be from Senior+
+- CI pipeline green, all tests passed
+- Code coverage not below 80%
+- SonarQube no critical or blocker issues
+
+Exceptions:
+Hotfix P0 - 1 approval from Team Lead
+Documentation - 1 approval
+
+PR Size:
+Optimal up to 400 lines
+Maximum 800 lines
+
+Timeline:
+Reviewers respond within 4 hours
+Code review maximum 2 days
+
+PRODUCTION DEPLOYMENT
+
+ALLOWED TIME
+Monday-Thursday 11:00-16:00 MSK
+
+FORBIDDEN
+Friday after 14:00
+Weekends and holidays
+2 days before/after marketing events
+
+MANDATORY REQUIREMENTS
+- 24 hours testing on staging
+- Change Request in Jira project CHG
+- Approval from Product Owner
+- Approval from Team Lead
+- Notification #deployments 24 hours ahead
+- Rollback plan prepared
+
+DEPLOYMENT PROCESS
+1. Create release tag v{YYYY.MM.DD}.{number}
+2. Jenkins deploy-to-production job
+3. Specify release tag
+4. Blue-Green deployment zero downtime
+5. Monitor 30 minutes in Grafana
+
+CHECK AFTER DEPLOYMENT (30 minutes)
+- Error rate did not increase
+- Response time p95 less than 500ms
+- Sentry no new exception types
+- Business metrics normal
+- Smoke tests passed
+
+ROLLBACK
+Jenkins rollback-production job
+Specify previous working release tag
+Rollback takes 5 minutes
+After rollback create incident
+
+HOTFIX OUTSIDE DEPLOYMENT WINDOW
+Only for P0 P1 incidents
+Approval from CTO or VP Engineering
+Procedure:
+1. Branch hotfix/name from production tag
+2. Minimal fix
+3. PR with label hotfix, 1 approval from Team Lead+
+4. Immediate deploy to production
+5. Cherry-pick to develop
+6. Post-mortem why not discovered earlier
+
+DATABASE MIGRATIONS
+
+Backward compatible (normal deployment):
+- Adding new tables
+- Adding new columns with DEFAULT
+- Adding indexes non-blocking
+
+Backward incompatible (two-phase deployment):
+- Removing tables columns
+- Renaming columns
+- Changing data types
+
+All migrations mandatory review by DBA Anna Koroleva @akoroleva
+
+STAGING DEPLOYMENT
+
+Who: any developer
+When: working hours 10:00-19:00 MSK
+Process:
+1. Merge PR to develop
+2. Auto-deploy to dev
+3. Jenkins deploy-to-staging
+4. Staging URL https://staging.technova.io

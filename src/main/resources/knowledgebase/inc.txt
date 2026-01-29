@@ -1,0 +1,50 @@
+INCIDENT MANAGEMENT TECHNOVA
+
+P0 CRITICAL - complete service unavailability
+SLA: response 15 minutes, resolution 4 hours
+Actions:
+1. Create incident in Jira project INC
+2. Notify Slack #incidents
+3. Call CTO Pavel Morozov +7-916-123-45-67
+4. Create Zoom bridge for coordination
+5. Update status every 30 minutes
+6. Notify Customer Success Manager
+7. Update status.technova.io
+
+P1 HIGH - critical functionality unavailable
+SLA: response 1 hour, resolution 8 hours
+Notify service owner team in Slack
+
+P2 MEDIUM - partial degradation
+SLA: response 4 hours, resolution 24 hours
+
+INCIDENTS ON FRIDAY AFTER 17:00 MSK
+P0 - escalate immediately
+P1 P2 - can postpone until Monday if workaround exists
+Decision made by CTO
+
+INCIDENTS DURING DEPLOYMENT
+Immediate rollback if P0 or P1
+Rollback does not require approval - on-call decides
+
+SECURITY AND DATA BREACHES
+Immediately notify CISO Dmitry Kuznetsov @dkuznetsov_sec
+DO NOT discuss in public channels
+Use private #security-incidents
+
+ON-CALL ROTATION
+Schedule: https://pagerduty.technova.io
+Rotation: weekly, change Monday 10:00 MSK
+Compensation: +2 vacation days per week or 30000 rubles
+
+ESCALATION IF ON-CALL DOES NOT RESPOND
+1. Backup on-call from PagerDuty
+2. SRE Team Lead Igor Petrov @ipetrov_sre
+3. VP Engineering Olga Svetlova +7-916-234-56-78
+
+POST-MORTEM
+Mandatory for P0 P1
+Create document within 48 hours
+Template: Confluence TECH/Post-Mortem Template
+Sections: Timeline, Root Cause, Action Items, Lessons Learned
+Blameless culture - focus on processes
